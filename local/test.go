@@ -41,14 +41,14 @@ func (t *Test) Init() error {
 	}
 	t.Tags.Name = fmt.Sprintf("%s.%s", t.Parent.Name(), name)
 	t.Labels, t.NotLabels = ParseLabels(t.Tags.Labels)
-	for k, v := range t.Parent.Labels {
+	for k := range t.Parent.Labels {
 		if ok := t.Labels[k]; !ok {
-			t.Labels[k] = v
+			t.Labels[k] = true
 		}
 	}
-	for k, v := range t.Parent.NotLabels {
+	for k := range t.Parent.NotLabels {
 		if ok := t.NotLabels[k]; !ok {
-			t.NotLabels[k] = v
+			t.NotLabels[k] = true
 		}
 	}
 	t.order = order
